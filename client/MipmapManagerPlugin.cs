@@ -14,7 +14,7 @@ namespace MipmapManager
     [BepInPlugin("com.merkabanine.mipmapmanager", "Mipmap Manager", Version)]
     public class MipmapManagerPlugin : BaseUnityPlugin
     {
-        public const string Version = "2.1.0";
+        public const string Version = "2.1.1";
 
         // Map location ids as used by Tarkov, with friendly names for the F12 menu.
         private static readonly KeyValuePair<string, string>[] Maps =

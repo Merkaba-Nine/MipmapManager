@@ -50,7 +50,7 @@ public sealed class StartupBanner(ISptLogger<StartupBanner> logger) : IOnLoad
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             // Never block the server over a cosmetic banner.
-            logger.Warning("Mipmap Manager: loading bar unavailable (" + ex.Message + ")");
+            logger.Warning("Mipmap Manager: progress display unavailable (" + ex.Message + ")");
         }
 
         logger.Success("Mipmap Manager launched successfully");
