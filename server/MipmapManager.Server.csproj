@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>MipmapManager.Server</AssemblyName>
+    <RootNamespace>MipmapManager.Server</RootNamespace>
+    <Version>2.1.0</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- Folder with SPTarkov.Server.Core.dll, SPTarkov.DI.dll, SPTarkov.Common.dll (C:\SPT\SPT on Windows) -->
+    <SptRefs Condition="'$(SptRefs)' == ''">$(MSBuildThisFileDirectory)srvrefs</SptRefs>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="srvrefs/**" />
+    <Reference Include="SPTarkov.Server.Core"><HintPath>$(SptRefs)\SPTarkov.Server.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SPTarkov.DI"><HintPath>$(SptRefs)\SPTarkov.DI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SPTarkov.Common"><HintPath>$(SptRefs)\SPTarkov.Common.dll</HintPath><Private>false</Private></Reference>
+    <PackageReference Include="SemanticVersioning" Version="3.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Spectre.Console" Version="0.55.0" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
