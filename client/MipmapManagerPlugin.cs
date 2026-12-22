@@ -14,7 +14,7 @@ namespace MipmapManager
     [BepInPlugin("com.merkabanine.mipmapmanager", "Mipmap Manager", Version)]
     public class MipmapManagerPlugin : BaseUnityPlugin
     {
-        public const string Version = "2.1.1";
+        public const string Version = "2.1.2";
 
         // Map location ids as used by Tarkov, with friendly names for the F12 menu.
         private static readonly KeyValuePair<string, string>[] Maps =
@@ -636,7 +636,17 @@ namespace MipmapManager
                 AutoAdjustBudget();
             }
 
-            if (!_overlay.IsStyled && _overlay.IsBuilt)
+            // Slow starts can outlast the fallback timer, so keep looking for Tarkov's toast afterwards (never mid-raid).
+            if (_overlay.IsBuilt && _overlay.IsFallback && !_inRaid)
+            {
+                _styleTimer += dt;
+                if (_styleTimer >= 5f)
+                {
+                    _styleTimer = 0f;
+                    _overlay.TryApplyGameStyle(_overlayIcon.Value, _logToastLayout.Value);
+                }
+            }
+            else if (!_overlay.IsStyled && _overlay.IsBuilt)
             {
                 _styleTimer += dt;
                 _styleSearchElapsed += dt;

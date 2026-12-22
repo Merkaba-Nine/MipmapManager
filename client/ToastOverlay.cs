@@ -55,6 +55,8 @@ namespace MipmapManager
         private bool _alert;
 
         public bool IsStyled { get; private set; }
+        /// <summary>True while the plain fallback look is showing because Tarkov's toast wasn't loaded in time.</summary>
+        public bool IsFallback { get; private set; }
         public string LastStyleIssue { get; private set; } = "not searched yet";
         public bool IsBuilt => _root != null;
         /// <summary>True while any part of the overlay is on screen (including animating).</summary>
@@ -68,6 +70,7 @@ namespace MipmapManager
         public void Build(Texture graphTexture, Transform owner)
         {
             IsStyled = false;
+            IsFallback = false;
             LastStyleIssue = "not searched yet";
             _root = new GameObject("MipmapManager_Overlay");
             // Stay inactive until a font is assigned: TextMeshPro errors out if it wakes up with no font.
@@ -199,11 +202,12 @@ namespace MipmapManager
 
         /// <summary>
         /// Looks for Tarkov's notification toast template and copies its look.
-        /// Returns true once styled. Cheap to call repeatedly: it stops searching after success.
+        /// Returns true once the game's style is applied, and stops searching after that.
+        /// Also replaces the fallback look if Tarkov's UI loads late.
         /// </summary>
         public bool TryApplyGameStyle(string iconName, bool logLayout)
         {
-            if (IsStyled) return true;
+            if (IsStyled && !IsFallback) return true;
             if (_root == null) return false;
 
             try
@@ -304,6 +308,7 @@ namespace MipmapManager
                 }
 
                 IsStyled = true;
+                IsFallback = false;
                 _root.SetActive(true);
                 _log.LogMessage("[MipmapManager] Overlay hooked successfully.");
                 return true;
@@ -331,6 +336,7 @@ namespace MipmapManager
             _bottomText.font = font;
             _icon.enabled = false;
             IsStyled = true;
+            IsFallback = true;
             _root.SetActive(true);
             _log.LogMessage("[MipmapManager] Overlay hooked successfully (fallback style).");
             return true;
@@ -350,6 +356,9 @@ namespace MipmapManager
             if (alert == _alert) return;
             _alert = alert;
             if (!IsStyled || _icon == null) return;
+            // The game's icons may not have been loaded when the overlay was styled, so look again.
+            if (alert && (_alertSprite == null || _alertSprite == _normalSprite))
+                _alertSprite = FindNotificationIcon("Alert") ?? _normalSprite;
             Sprite s = alert ? _alertSprite : _normalSprite;
             if (s != null) { _icon.sprite = s; _icon.enabled = true; }
         }

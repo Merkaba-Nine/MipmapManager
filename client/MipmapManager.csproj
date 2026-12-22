@@ -5,7 +5,7 @@
     <RootNamespace>MipmapManager</RootNamespace>
     <Product>Mipmap Manager</Product>
     <Description>Mipmap streaming budget manager with auto budget and a Tarkov-style performance overlay</Description>
-    <Version>2.1.1</Version>
+    <Version>2.1.2</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <Optimize>true</Optimize>

@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>MipmapManager.Server</AssemblyName>
     <RootNamespace>MipmapManager.Server</RootNamespace>
-    <Version>2.1.1</Version>
+    <Version>2.1.2</Version>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
